@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Agents\SearchAgent;
 use Exception;
 use Illuminate\Http\Request;
+use NeuronAI\Chat\Messages\Message;
 use NeuronAI\Chat\Messages\UserMessage;
 
 class DemoController extends Controller
@@ -22,7 +23,13 @@ class DemoController extends Controller
                 $data['message'] = new UserMessage($data['request']['company_name']);
                 $data['agent'] = SearchAgent::make();
 
-                $data['response'] = $data['agent']->chat($data['message'])->getContent();
+                $data['response'] = $data['agent']->chat([
+                    $data['message'],
+
+                    new Message("user", "Hi, I work for a company called LaravelAI."),
+                    new Message("assistant", "Hi! How can I assist you today?"),
+                    new Message("user", "What's the name of the company I work for?"),
+                ])->getContent();
             } catch (Exception $exception) {
                 $data['error'] = $exception->getMessage();
             }

@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Agents;
 
 use NeuronAI\Agent;
+use NeuronAI\Chat\History\AbstractChatHistory;
+use NeuronAI\Chat\History\FileChatHistory;
+use NeuronAI\Chat\History\InMemoryChatHistory;
 use NeuronAI\MCP\McpConnector;
 use NeuronAI\Providers\AIProviderInterface;
 use NeuronAI\Providers\OpenAI\OpenAI;
@@ -47,5 +50,14 @@ class SearchAgent extends Agent
                 'args' => ['mpc-recherche-entreprise'],
             ])->tools(),
         ];
+    }
+
+    public function chatHistory(): AbstractChatHistory
+    {
+        return new FileChatHistory(
+            directory: storage_path('neuron_chats'),
+            key: '[user-id]', // Store different conversations separately
+            contextWindow: 5000
+        );
     }
 }

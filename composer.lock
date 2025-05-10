@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a4d2af5f71f23147015a0d7a18a8143a",
+    "content-hash": "bef3dde0b69176fa52fbd1db8a0db71d",
     "packages": [
         {
             "name": "brick/math",
@@ -1237,6 +1237,65 @@
                 "source": "https://github.com/inspector-apm/neuron-ai/tree/1.9.29"
             },
             "time": "2025-05-09T08:23:47+00:00"
+        },
+        {
+            "name": "laravel-neuro/core",
+            "version": "v1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/LaravelNeuro/LaravelNeuro.git",
+                "reference": "da203bfa836096180d18c4b3f508172a52201553"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/LaravelNeuro/LaravelNeuro/zipball/da203bfa836096180d18c4b3f508172a52201553",
+                "reference": "da203bfa836096180d18c4b3f508172a52201553",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.0",
+                "laravel/framework": "^12.0 || ^11.0 || ^10.0",
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "fakerphp/faker": "^1.9.1",
+                "laravel/pint": "^1.0",
+                "laravel/sail": "^1.18",
+                "mockery/mockery": "^1.4.4",
+                "nunomaduro/collision": "^7.0",
+                "orchestra/testbench": "^8.0",
+                "php-coveralls/php-coveralls": "^0.1.0",
+                "phpunit/phpunit": "^10.1",
+                "spatie/laravel-ignition": "^2.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "LaravelNeuro\\Providers\\LaravelNeuroServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "LaravelNeuro\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Koray Birenheide"
+                }
+            ],
+            "description": "A powerful laravel framework for connecting to AI APIs such as OpenAI, Gemini, and Ollama, send prompts, collect responses, create agents and agent networks, and put them to work using easy to setup and highly customizable state machines.",
+            "support": {
+                "issues": "https://github.com/LaravelNeuro/LaravelNeuro/issues",
+                "source": "https://github.com/LaravelNeuro/LaravelNeuro/tree/v1.1.0"
+            },
+            "time": "2025-03-21T17:02:03+00:00"
         },
         {
             "name": "laravel/framework",
